@@ -2,9 +2,9 @@ name: Laravel CI
 
 on:
   push:
-    branches: [ main, master, develop ]
+    branches: [rest, main]
   pull_request:
-    branches: [ main, master, develop ]
+    branches: [rest, main]
 
 jobs:
   tests-and-build:
