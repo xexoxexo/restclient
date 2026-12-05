@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Exceptions\DynamicAuthException;
+use App\Exception\DynamicAuthException;
 use Firebase\JWT\ExpiredException;
 use Firebase\JWT\JWK;
 use Firebase\JWT\JWT;

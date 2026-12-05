@@ -2,6 +2,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "build:dynamic": "vite build --config vite.dynamic.config.js",
         "build": "vite build",
         "dev": "vite"
     },

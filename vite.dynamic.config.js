@@ -4,7 +4,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-    publicDir: false,
+    publicDir: true,
     base: './',
     build: {
         outDir: 'public/dynamic',

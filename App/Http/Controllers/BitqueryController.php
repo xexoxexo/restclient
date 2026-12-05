@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Exceptions\BitqueryException;
+use App\Exception\BitqueryException;
 use App\Services\BitqueryService;
 use Closure;
 use Illuminate\Http\JsonResponse;

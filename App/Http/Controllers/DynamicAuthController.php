@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Exceptions\DynamicAuthException;
+use App\Exception\DynamicAuthException;
 use App\Services\DynamicJwtVerifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

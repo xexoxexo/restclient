@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Exceptions\BitqueryException;
+use App\Exception\BitqueryException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;

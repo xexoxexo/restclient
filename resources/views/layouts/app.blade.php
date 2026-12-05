@@ -95,7 +95,7 @@
 <dialog id="login-dialog" class="login" aria-labelledby="login-title">
     <div class="login-box">
         <h2 id="login-title" class="h6 mb-0">Masuk ke Bitquery Explorer</h2>
-        <p class="text-secondary small mb-0">Pilih wallet atau pakai email. Masuk gratis dan tidak mengirim uang.</p>
+        <p class="text-secondary small mb-0">Pilih wallet atau pakai email.</p>
         <div id="login-wallets" class="login-list"></div>
         <div class="login-or">atau</div>
         <form id="login-email" class="login-email" novalidate>
