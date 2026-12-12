@@ -54,4 +54,19 @@ jobs:
         run: |
           mkdir -p database
           touch database/database.sqlite
-          
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-service
+
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path rust-service/Cargo.toml -- --check
+
+      - name: Run Rust tests
+        run: cargo test --manifest-path rust-service/Cargo.toml

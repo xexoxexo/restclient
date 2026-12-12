@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Controllers\RustController;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+
+Route::post('/rust/uppercase', [RustController::class, 'uppercase']);
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(

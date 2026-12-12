@@ -211,7 +211,11 @@ return [
     | when flagged "secure" and the Same-Site attribute is set to "none".
     |
     */
+    'rust' => [
+    'url' => env('RUST_SERVICE_URL', 'http://127.0.0.1:8081'),
+],
+
+
 
     'partitioned' => env('SESSION_PARTITIONED_COOKIE', false),
-
 ];
