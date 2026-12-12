@@ -16,7 +16,7 @@ Fitur pendukung:
 
 - Pencarian cepat **Ctrl+K**: tempel alamat wallet, kode transaksi, atau nama token.
 - **Live Feed** (`/trades/feed`): tabel trade diperbarui otomatis, hanya untuk pengguna yang sudah masuk.
-- Login dengan **Dynamic**: wallet yang terpasang, wallet HP lewat QR (WalletConnect), atau email.
+- Login dengan **Extensions**: wallet yang terpasang, wallet HP lewat QR (WalletConnect), atau email.
 - Tautan ke penjelajah blockchain dan tombol Salin untuk kode panjang.
 - Tampilan gelap yang responsif, dengan penjelasan istilah di setiap halaman.
 
@@ -50,14 +50,11 @@ npm run build:dynamic
 php artisan serve
 ```
 
-Buka http://127.0.0.1:8000. Ulangi `npm run build:dynamic` hanya kalau `resources/js/dynamic-auth.js` berubah.
-
 ## Konfigurasi `.env`
 
 | Variabel | Keterangan |
 |---|---|
 | `BITQUERY_TOKEN` | Access token Bitquery (berawalan `ory_at_`). Rahasia, jangan di-commit. |
-| `DYNAMIC_ENVIRONMENT_ID` | Environment ID dari https://console.dynamic.xyz (tambahkan barisnya kalau belum ada) |
 | `CACHE_STORE` | Gunakan `file` |
 | `SESSION_DRIVER` | Gunakan `file` |
 | `BITQUERY_CACHE_TTL` | Lama cache data, dalam detik (bawaan 300) |
@@ -83,11 +80,11 @@ app/
   Services/            BitqueryService (query GraphQL, cache), DynamicJwtVerifier (verifikasi token)
 config/                bitquery.php, dynamic.php
 resources/views/       Layout, halaman (trades, tokens, wallet), dan partial Blade
-resources/js/          dynamic-auth.js (modul login, dibundel Vite)
+resources/js/          dynamic-auth.js (modul, dibundel Vite)
 public/css, public/js  explorer.css dan explorer.js (dipakai Blade lewat asset())
 tests/                 Unit/ dan Feature/ (PHPUnit)
 .github/workflows/     ci.yaml (GitHub Actions)
-vite.dynamic.config.js Konfigurasi build modul login
+vite.dynamic.config.js Konfigurasi build modul
 ```
 
 ## Pengujian
