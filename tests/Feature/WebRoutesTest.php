@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class WebRoutesTest extends TestCase
@@ -39,6 +40,16 @@ class WebRoutesTest extends TestCase
 
     public function test_live_feed_passes_middleware_when_auth_user_session_exists(): void
     {
+        Http::fake([
+            '*' => Http::response([
+                'data' => [
+                    'EVM' => [
+                        'DEXTrades' => [],
+                    ],
+                ],
+            ], 200),
+        ]);
+
         $response = $this->withSession(['auth_user' => ['id' => 1]])
             ->get('/trades/feed');
 

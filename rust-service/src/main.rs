@@ -1,27 +1,50 @@
-use axum::{routing::post, Json, Router};
-use serde::{Deserialize, Serialize};
+use rust_service::{config::Config, routes::build_router, state::AppState};
+use tracing::info;
 
-#[derive(Deserialize)]
-struct UppercaseRequest {
-    text: String,
-}
+async fn shutdown_signal() {
+    let ctrl_c = async {
+        tokio::signal::ctrl_c()
+            .await
+            .expect("gagal memasang handler Ctrl+C");
+    };
 
-#[derive(Serialize)]
-struct UppercaseResponse {
-    result: String,
-}
+    #[cfg(unix)]
+    let terminate = async {
+        tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+            .expect("gagal memasang handler SIGTERM")
+            .recv()
+            .await;
+    };
 
-async fn uppercase(Json(body): Json<UppercaseRequest>) -> Json<UppercaseResponse> {
-    Json(UppercaseResponse {
-        result: body.text.to_uppercase(),
-    })
+    #[cfg(not(unix))]
+    let terminate = std::future::pending::<()>();
+
+    tokio::select! {
+        _ = ctrl_c => {},
+        _ = terminate => {},
+    }
+    info!("sinyal shutdown diterima, menghentikan server dengan aman");
 }
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let app = Router::new().route("/uppercase", post(uppercase));
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:8081").await?;
+    tracing_subscriber::fmt()
+        .json()
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env()
+                .unwrap_or_else(|_| "rust_service=info,tower_http=info".into()),
+        )
+        .init();
 
-    axum::serve(listener, app).await?;
+    let config = Config::from_env();
+    let app = build_router(AppState::new(config.internal_secret));
+
+    let listener = tokio::net::TcpListener::bind(&config.addr).await?;
+    info!(address = %config.addr, "rust-service berjalan");
+
+    axum::serve(listener, app)
+        .with_graceful_shutdown(shutdown_signal())
+        .await?;
+
     Ok(())
 }

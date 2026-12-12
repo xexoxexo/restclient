@@ -2,16 +2,53 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class RustClient
 {
-    public function uppercase(string $text): string
+    private string $baseUrl;
+    private string $secret;
+    private int $timeout;
+
+    public function __construct()
     {
-        $response = Http::baseUrl(config('services.rust.url'))
-            ->acceptJson()
-            ->timeout(5)
+        $this->baseUrl = rtrim((string) config('services.rust.url'), '/');
+        $this->secret = (string) config('services.rust.secret');
+        $this->timeout = (int) config('services.rust.timeout', 5);
+
+        if ($this->baseUrl === '' || $this->secret === '') {
+            throw new RuntimeException('Konfigurasi services.rust.url dan services.rust.secret wajib diisi.');
+        }
+    }
+
+    public function health(): bool
+    {
+        try {
+            return Http::baseUrl($this->baseUrl)
+                ->acceptJson()
+                ->connectTimeout(1)
+                ->timeout(2)
+                ->get('/health')
+                ->successful();
+        } catch (ConnectionException) {
+            return false;
+        }
+    }
+
+    public function uppercase(string $text, ?string $requestId = null): string
+    {
+        $response = $this->client($requestId)
+            ->retry(
+                times: 2,
+                sleepMilliseconds: 100,
+                when: fn ($e) => $e instanceof ConnectionException
+                    || ($e instanceof RequestException && $e->response->serverError())
+            )
             ->post('/uppercase', ['text' => $text])
             ->throw();
 
@@ -22,5 +59,17 @@ class RustClient
         }
 
         return $result;
+    }
+
+    private function client(?string $requestId = null): PendingRequest
+    {
+        return Http::baseUrl($this->baseUrl)
+            ->acceptJson()
+            ->connectTimeout(2)
+            ->timeout($this->timeout)
+            ->withHeaders([
+                'X-Internal-Secret' => $this->secret,
+                'X-Request-ID' => $requestId ?: (string) Str::uuid(),
+            ]);
     }
 }

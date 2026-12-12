@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'rust' => [
+        'url' => env('RUST_SERVICE_URL'),
+        'secret' => env('RUST_SERVICE_SECRET'),
+        'timeout' => env('RUST_SERVICE_TIMEOUT', 5),
+    ],
+
 ];
