@@ -1,8 +1,8 @@
 # Bitquery Explorer (restclient)
 
-Rest client berbasis **Laravel 12** untuk membaca data blockchain dari API publik [Bitquery](https://bitquery.io) (GraphQL V2), lalu menampilkannya sebagai tabel, grafik, dan penjelasan yang mudah dipahami. Login memakai [Dynamic](https://www.dynamic.xyz) (wallet atau email).
+Rest client berbasis **Laravel 12** untuk membaca data blockchain dari API publik [Bitquery](https://bitquery.io) (GraphQL V2), lalu menampilkannya sebagai tabel, dan grafik.
 
-Proyek ini dibuat untuk tugas rest client pada mata kuliah Pengujian Perangkat Lunak, Sistem Informasi, UNP Kediri. Cabang utama repository ini bernama `rest`.
+Proyek ini dibuat untuk tugas rest client pada mata kuliah Pengujian Perangkat Lunak, Sistem Informasi, UNP PGRI Kediri. Cabang utama repository ini bernama `rest`.
 
 ## Fitur
 
@@ -70,15 +70,6 @@ Buka http://127.0.0.1:8000. Ulangi `npm run build:dynamic` hanya kalau `resource
 3. Buka **Authorization**, **Tokens**, lalu **Generate New Token** dan salin tokennya ke `.env`.
 
 Paket percobaan Bitquery terbatas, jadi hasil query disimpan di cache dan dipakai bersama semua pengunjung.
-
-### Menyiapkan Dynamic
-
-Di https://console.dynamic.xyz:
-
-1. Salin **Environment ID** (menu Developers, API).
-2. Aktifkan chain **EVM** dan metode masuk **Email**.
-3. Tambahkan `http://127.0.0.1:8000` dan `http://localhost:8000` ke **Allowed Origins**.
-4. Simpan token di penyimpanan aplikasi (bukan cookie), dan biarkan MFA serta device registration mati.
 
 ## Struktur proyek
 
