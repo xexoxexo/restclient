@@ -112,7 +112,7 @@ Workflow `.github/workflows/ci.yaml` ("Laravel CI") berjalan otomatis setiap pus
 1. Menyiapkan PHP 8.2 dan Node.js 22
 2. `composer install`, lalu memeriksa kepatuhan PSR-4 (`composer dump-autoload --strict-psr`)
 3. `php artisan key:generate`
-4. `npm ci`, membangun modul login Dynamic dan aset Vite
+4. `npm ci`, membangun semua modul
 5. Menyiapkan database SQLite
 6. Menjalankan semua tes dengan `php artisan test`
 
