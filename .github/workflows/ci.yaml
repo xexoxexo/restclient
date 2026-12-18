@@ -29,38 +29,34 @@ jobs:
           cache: 'npm'
           cache-dependency-path: package-lock.json
 
-      - name: Copy .env.example to .env
-        run: cp .env.example .env
+      - name: Prepare environment and SQLite database
+        run: |
+          cp .env.example .env
+          mkdir -p database
+          touch database/database.sqlite
 
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
-      - name: Verify PSR-4 Autoload (Strict)
+      - name: Verify PSR-4 autoload (strict)
         run: composer dump-autoload --strict-psr
 
-      - name: Generate Application Key
+      - name: Generate application key
         run: php artisan key:generate
 
       - name: Install NPM dependencies
         run: npm ci
 
-      - name: run all test case
-        run: php artisan test
-        run: npx vitest run
-        run: npx vitest run --coverage
-
-      - name: Build Dynamic Auth Module
-        run: npx vite build --config vite.dynamic.config.js
-
-      - name: Build Main Vite Assets
-        run: npm run build
-        run: npm run build:dynamic
-        run: npm install -D vitest jsdom
-
-      - name: Prepare SQLite Database
+      - name: Run Laravel and Vitest tests
         run: |
-          mkdir -p database
-          touch database/database.sqlite
+          php artisan test
+          npx vitest run --coverage
+
+      - name: Build frontend assets
+        run: |
+          npx vite build --config vite.dynamic.config.js
+          npm run build
+          npm run build:dynamic
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -72,8 +68,10 @@ jobs:
         with:
           workspaces: rust-service
 
-      - name: Check Rust formatting
-        run: cargo fmt --manifest-path rust-service/Cargo.toml -- --check
+      - name: Check Rust formatting and lints
+        run: |
+          cargo fmt --manifest-path rust-service/Cargo.toml -- --check
+          cargo clippy --manifest-path rust-service/Cargo.toml -- -D warnings
 
       - name: Run Rust tests
         run: cargo test --manifest-path rust-service/Cargo.toml
