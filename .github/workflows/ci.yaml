@@ -48,6 +48,8 @@ jobs:
         run: npm ci
 
       - name: Run Laravel and Vitest tests
+        env:
+          LARAVEL_BYPASS_ENV_CHECK: "1"
         run: |
           php artisan test
           npx vitest run --coverage
