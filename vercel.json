@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "laravel-app": {
+      "root": ".",
+      "buildCommand": "npm run build",
+      "outputDirectory": "public/build"
+    },
+    "rust-service": {
+      "root": "rust-service",
+      "runtime": "rust",
+      "buildCommand": "cargo build --release --locked --bin rust-service"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/rust/(.*)",
+      "destination": {
+        "service": "rust-service"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "laravel-app"
+      }
+    }
+  ]
+}
