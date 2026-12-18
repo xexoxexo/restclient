@@ -2,11 +2,6 @@ FROM php:8.2-cli
 
 # Install dependensi sistem & ekstensi PHP yang dibutuhkan Laravel
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git unzip curl libzip-dev libsqlite3-dev \
-    && docker-php-ext-install pdo pdo_sqlite zip \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
     git unzip curl libzip-dev libsqlite3-dev libgmp-dev \
     && docker-php-ext-install pdo pdo_sqlite zip gmp \
     && rm -rf /var/lib/apt/lists/*
@@ -35,4 +30,4 @@ RUN mkdir -p database storage/logs storage/framework/cache storage/framework/ses
 
 EXPOSE 10000
 
-CMD sh -c "php artisan config:clear && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"
+CMD sh -c "php artisan migrate --force && php artisan config:clear && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"
