@@ -71,7 +71,7 @@ if (environmentId) {
                 'X-CSRF-TOKEN': csrf,
                 'Authorization': 'Bearer ' + token,
             },
-            body: '{}',
+            body: JSON.stringify({}),
         });
         const data = await res.json().catch(function () { return {}; });
         if (!res.ok) { throw new Error(data.message || 'Gagal masuk. Coba lagi.'); }

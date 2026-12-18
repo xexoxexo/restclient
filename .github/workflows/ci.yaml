@@ -44,14 +44,18 @@ jobs:
       - name: Install NPM dependencies
         run: npm ci
 
-      - name: testcase
+      - name: run all test case
         run: php artisan test
+        run: npx vitest run
+        run: npx vitest run --coverage
 
       - name: Build Dynamic Auth Module
         run: npx vite build --config vite.dynamic.config.js
 
       - name: Build Main Vite Assets
         run: npm run build
+        run: npm run build:dynamic
+        run: npm install -D vitest jsdom
 
       - name: Prepare SQLite Database
         run: |
