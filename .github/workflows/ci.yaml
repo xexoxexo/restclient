@@ -44,6 +44,9 @@ jobs:
       - name: Install NPM dependencies
         run: npm ci
 
+      - name: testcase
+        run: php artisan test
+
       - name: Build Dynamic Auth Module
         run: npx vite build --config vite.dynamic.config.js
 
